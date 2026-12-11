@@ -3,97 +3,118 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ROYAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090909;color:#fff;
- font-family:Arial,sans-serif;padding:24px 18px;
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;padding:22px;
 }
-header{text-align:center;padding:30px 0}
-.logo{font-size:38px;font-weight:900;letter-spacing:7px;color:#d6b45c}
-.sub{color:#777;font-size:11px;letter-spacing:4px;margin-top:9px}
+header{text-align:center;margin:25px 0 35px}
+.logo{font-size:36px;color:#e9bd62;font-weight:bold;letter-spacing:5px}
+.subtitle{color:#777;font-size:12px;letter-spacing:3px}
 .card{
- background:linear-gradient(135deg,#242018,#111);
- border:1px solid #574727;border-radius:18px;
- padding:23px;margin:20px 0;
+ background:#151515;border:1px solid #34302a;
+ border-radius:18px;padding:22px;margin-bottom:18px;
 }
-.caption{color:#999;font-size:12px;letter-spacing:2px}
-.balance{font-size:38px;color:#e5c574;font-weight:bold;margin:12px 0}
-.coins{color:#b9a16b;font-size:12px}
-h3{font-size:17px;margin:28px 0 14px}
-.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.game{
- background:#171717;border:1px solid #302a1e;
- border-radius:15px;padding:20px 12px;text-align:center;
-}
-.game .emoji{font-size:30px}
-.game b{display:block;margin-top:12px}
-.game small{display:block;color:#888;margin-top:7px}
+h2{font-size:16px;color:#dcb65e;margin-top:0}
+.balance{text-align:center}
+.amount{font-size:42px;color:#edc66d;font-weight:bold;margin:15px}
 button{
- width:100%;padding:16px;border:1px solid #a98b48;
- border-radius:12px;background:#b7964d;color:#090909;
- font-size:15px;font-weight:bold;margin-top:16px;
+ width:100%;padding:15px;border:0;border-radius:12px;
+ background:linear-gradient(110deg,#c89a42,#f2d58b);
+ color:#17120a;font-size:15px;font-weight:bold;
 }
-footer{text-align:center;color:#555;font-size:11px;margin:35px 0}
+button:disabled{background:#39352c;color:#888}
+.game{display:flex;justify-content:space-between;align-items:center}
+.game p{color:#888;font-size:13px}
+footer{text-align:center;color:#555;font-size:11px;margin-top:30px}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">ROYAL</div>
- <div class="sub">YOUR GOLDEN WORLD</div>
+ <div class="subtitle">YOUR KINGDOM</div>
 </header>
 
-<div class="card">
- <div class="caption">YOUR BALANCE</div>
- <div class="balance" id="balance">1 000</div>
- <div class="coins">ROYAL COINS</div>
-</div>
-
-<h3>✦ YOUR GAMES</h3>
-<div class="games">
- <div class="game">
-  <div class="emoji">⚡</div>
-  <b>Reaction</b>
-  <small>Test your speed</small>
- </div>
- <div class="game">
-  <div class="emoji">🏆</div>
-  <b>Challenges</b>
-  <small>Complete tasks</small>
- </div>
- <div class="game">
-  <div class="emoji">🎯</div>
-  <b>Target</b>
-  <small>Test your accuracy</small>
- </div>
- <div class="game">
-  <div class="emoji">🎁</div>
-  <b>Rewards</b>
-  <small>Daily bonuses</small>
- </div>
+<div class="card balance">
+ <h2>ВАШ БАЛАНС</h2>
+ <div class="amount"><span id="balance">0</span> 🪙</div>
+ <p style="color:#777;font-size:12px">ROYAL COINS</p>
 </div>
 
 <div class="card">
- <div class="caption">DAILY REWARD</div>
- <h3>YOUR DAILY BONUS</h3>
- <p style="color:#aaa;font-size:13px">
- Come back every day and collect your reward.
+ <h2>ЕЖЕДНЕВНЫЙ БОНУС</h2>
+ <p style="color:#aaa">Забирай +100 монет каждый день.</p>
+ <button id="bonus" onclick="claimBonus()">ПОЛУЧИТЬ +100 🪙</button>
+ <p id="bonusStatus" style="text-align:center;color:#888;font-size:12px"></p>
+</div>
+
+<div class="card">
+ <h2>МИНИ-ИГРЫ</h2>
+ <div class="game">
+  <div>
+   <b>Royal Tap</b>
+   <p>Зарабатывай монеты нажатием.</p>
+  </div>
+  <div style="font-size:27px">👑</div>
+ </div>
+ <button onclick="earnCoins()">НАЖАТЬ +10 🪙</button>
+</div>
+
+<div class="card">
+ <h2>О ПРОЕКТЕ</h2>
+ <p style="color:#888;font-size:13px">
+  Добро пожаловать в Royal. Собирай монеты и открывай новые возможности!
  </p>
- <button onclick="reward()">COLLECT +100</button>
 </div>
 
-<footer>ROYAL © 2026 · ENTERTAINMENT</footer>
+<footer>ROYAL © 2026</footer>
 
 <script>
-let balance=1000;
-function reward(){
- balance+=100;
- document.getElementById('balance').textContent=
- balance.toLocaleString('en-US').replace(/,/g,' ');
- alert('You received 100 Royal Coins!');
+let balance = Number(localStorage.getItem("royalBalance")) || 0;
+let lastBonus = localStorage.getItem("royalBonus") || "";
+
+function updateBalance(){
+ document.getElementById("balance").textContent = balance;
+ localStorage.setItem("royalBalance", balance);
 }
+
+function updateBonus(){
+ const today = new Date().toDateString();
+ const button = document.getElementById("bonus");
+ const status = document.getElementById("bonusStatus");
+
+ if(lastBonus === today){
+  button.disabled = true;
+  button.textContent = "БОНУС УЖЕ ПОЛУЧЕН";
+  status.textContent = "Возвращайся завтра!";
+ }else{
+  button.disabled = false;
+  button.textContent = "ПОЛУЧИТЬ +100 🪙";
+  status.textContent = "Твой бонус уже ждёт!";
+ }
+}
+
+function claimBonus(){
+ const today = new Date().toDateString();
+ if(lastBonus === today) return;
+ balance += 100;
+ lastBonus = today;
+ localStorage.setItem("royalBonus", lastBonus);
+ updateBalance();
+ updateBonus();
+}
+
+function earnCoins(){
+ balance += 10;
+ updateBalance();
+}
+
+updateBalance();
+updateBonus();
 </script>
 </body>
 </html>
