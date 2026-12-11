@@ -1,1 +1,99 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROYAL</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;padding:24px 18px;
+}
+header{text-align:center;padding:30px 0}
+.logo{font-size:38px;font-weight:900;letter-spacing:7px;color:#d6b45c}
+.sub{color:#777;font-size:11px;letter-spacing:4px;margin-top:9px}
+.card{
+ background:linear-gradient(135deg,#242018,#111);
+ border:1px solid #574727;border-radius:18px;
+ padding:23px;margin:20px 0;
+}
+.caption{color:#999;font-size:12px;letter-spacing:2px}
+.balance{font-size:38px;color:#e5c574;font-weight:bold;margin:12px 0}
+.coins{color:#b9a16b;font-size:12px}
+h3{font-size:17px;margin:28px 0 14px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{
+ background:#171717;border:1px solid #302a1e;
+ border-radius:15px;padding:20px 12px;text-align:center;
+}
+.game .emoji{font-size:30px}
+.game b{display:block;margin-top:12px}
+.game small{display:block;color:#888;margin-top:7px}
+button{
+ width:100%;padding:16px;border:1px solid #a98b48;
+ border-radius:12px;background:#b7964d;color:#090909;
+ font-size:15px;font-weight:bold;margin-top:16px;
+}
+footer{text-align:center;color:#555;font-size:11px;margin:35px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ROYAL</div>
+ <div class="sub">YOUR GOLDEN WORLD</div>
+</header>
+
+<div class="card">
+ <div class="caption">YOUR BALANCE</div>
+ <div class="balance" id="balance">1 000</div>
+ <div class="coins">ROYAL COINS</div>
+</div>
+
+<h3>✦ YOUR GAMES</h3>
+<div class="games">
+ <div class="game">
+  <div class="emoji">⚡</div>
+  <b>Reaction</b>
+  <small>Test your speed</small>
+ </div>
+ <div class="game">
+  <div class="emoji">🏆</div>
+  <b>Challenges</b>
+  <small>Complete tasks</small>
+ </div>
+ <div class="game">
+  <div class="emoji">🎯</div>
+  <b>Target</b>
+  <small>Test your accuracy</small>
+ </div>
+ <div class="game">
+  <div class="emoji">🎁</div>
+  <b>Rewards</b>
+  <small>Daily bonuses</small>
+ </div>
+</div>
+
+<div class="card">
+ <div class="caption">DAILY REWARD</div>
+ <h3>YOUR DAILY BONUS</h3>
+ <p style="color:#aaa;font-size:13px">
+ Come back every day and collect your reward.
+ </p>
+ <button onclick="reward()">COLLECT +100</button>
+</div>
+
+<footer>ROYAL © 2026 · ENTERTAINMENT</footer>
+
+<script>
+let balance=1000;
+function reward(){
+ balance+=100;
+ document.getElementById('balance').textContent=
+ balance.toLocaleString('en-US').replace(/,/g,' ');
+ alert('You received 100 Royal Coins!');
+}
+</script>
+</body>
+</html>
